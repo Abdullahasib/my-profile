@@ -11,7 +11,7 @@ export function atmosphere(canvas, reduced) {
   function paint(time) {
     frame = 0
     const chapter = Math.round(pos)
-    const ambient = [0, 1, 4].includes(chapter)
+    const ambient = [0, 1, 6].includes(chapter)
     if (pos < 0 || reduced.matches) {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       return
@@ -50,7 +50,8 @@ export function atmosphere(canvas, reduced) {
         )
         ctx.fill()
       })
-    kite(ctx, w, h, pos)
+    if (pos < 0.7) kite(ctx, w, h, pos)
+    if (pos > 0.78 && pos < 1.55) boundary(ctx, w, h, pos)
     if (ambient) frame = requestAnimationFrame(paint)
   }
   return (p) => {
@@ -92,27 +93,21 @@ export function music(on) {
 // Folded kite and twin streamers. Scroll position is the flight clock so
 // reversing a gesture also reverses the path through the scene.
 function kite(ctx, w, h, pos) {
-  const u = pos % 1
+  const u = 0.29 + pos
   if (u < 0.02 || u > 0.98) return
   const phase = u * Math.PI
   const wing = Math.sin(phase)
   const size = Math.min(w, h) * 0.11 * wing
   const x = w * (1.18 - u * 1.36)
-  const y = h * (0.68 - 0.42 * wing + 0.06 * Math.sin(phase * 3))
-  const bank = 0.8 * Math.sin(phase * 2 + 0.4)
-  const project = ([a, b, c]) => {
-    const depth = a * Math.sin(bank) + c * Math.cos(bank)
-    const scale = (size * 4) / (4 - depth)
-    return [(a * Math.cos(bank) - c * Math.sin(bank)) * scale, b * scale]
-  }
+  const y =
+    h * ((w / h < 1.2 ? 0.81 : 0.68) - 0.42 * wing + 0.06 * Math.sin(phase * 3))
   ctx.save()
   ctx.translate(x, y)
   ctx.rotate(0.95 + 0.42 * Math.sin(phase * 2))
   ctx.globalAlpha = wing
   for (const sign of [-1, 1]) {
-    const tail = project([0, 1, 0])
     ctx.beginPath()
-    ctx.moveTo(...tail)
+    ctx.moveTo(0, size)
     for (let i = 1; i < 90; i++) {
       const t = i / 90
       ctx.lineTo(
@@ -123,16 +118,39 @@ function kite(ctx, w, h, pos) {
     ctx.strokeStyle = sign === 1 ? '#fb4a2e' : '#cc2918'
     ctx.lineWidth = size * 0.038
     ctx.stroke()
-    const edge = [sign * 0.72, -0.25, 0]
+    const edge = [sign * 0.64, -0.25]
     for (const top of [true, false]) {
-      const vertices = [[0, -0.25, 0.23], edge, [0, top ? -0.85 : 1, 0]]
+      const vertices = [[-0.12, -0.25], edge, [0, top ? -0.85 : 1]]
       ctx.beginPath()
-      for (const vertex of vertices) ctx.lineTo(...project(vertex))
+      for (const [a, b] of vertices) ctx.lineTo(a * size, b * size)
       ctx.closePath()
       ctx.fillStyle =
         sign > 0 ? (top ? '#ff7242' : '#fa3f21') : top ? '#e72d18' : '#bd251e'
       ctx.fill()
     }
   }
+  ctx.restore()
+}
+
+// A chalk line follows the shot from the wicket to the boundary.
+function boundary(ctx, w, h, pos) {
+  const mobile = w / h < 1.2
+  const end = Math.min(1, (pos - 0.78) * 1.75)
+  ctx.save()
+  ctx.globalAlpha = Math.min(1, (1.55 - pos) * 4)
+  ctx.strokeStyle = '#fff3c9'
+  ctx.lineWidth = 2
+  ctx.lineCap = 'round'
+  ctx.setLineDash([7, 7])
+  ctx.beginPath()
+  for (let i = 0; i <= 100 * end; i++) {
+    const u = i / 100
+    const x = mobile ? 0.24 + 0.85 * u : 0.16 + 0.46 * u
+    const y = mobile
+      ? 0.79 - 0.27 * Math.sin(Math.PI * u)
+      : 0.71 - 0.47 * Math.sin(Math.PI * u)
+    ctx.lineTo(x * w, y * h + Math.sin(i * 0.5) * 0.65)
+  }
+  ctx.stroke()
   ctx.restore()
 }

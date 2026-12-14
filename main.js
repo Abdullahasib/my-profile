@@ -5,37 +5,20 @@ import '@fontsource/caveat/latin-600.css'
 import './style.css'
 import { atmosphere, music } from './effects.js'
 
+import { papers, studies } from './research.js'
+
 const $ = (s) => document.querySelector(s)
+$('#studies').outerHTML = studies()
 const chapters = [...document.querySelectorAll('section')]
 const names = [
   'Introduction',
   'Growing up',
   'University',
-  'Research',
+  ...papers.map((p) => p.name),
   'Arché Intelligence Lab',
   'Beyond research',
   'What’s next',
   'Contact',
-]
-const papers = [
-  [
-    'HybridMAE-Net',
-    'Lightweight Skin Lesion Classification with MAE-Inspired Auxiliary Masked Reconstruction',
-    'IEEE Access · Accepted for publication',
-    'Can a small model learn to recognise a skin lesion by also learning to reconstruct hidden parts of the image?',
-  ],
-  [
-    'BUSegNet',
-    'A Speckle-Aware Multi-Scale CNN with Noise Modeling and Gated Calibration for Breast Ultrasound Diagnosis',
-    'IEEE conference proceedings · Published',
-    'What happens when we teach a network to account for the grainy texture in breast ultrasound images?',
-  ],
-  [
-    'MIME',
-    'Multi-Strategy Imbalance Mitigation Engine for Skin Cancer Classification',
-    'Springer conference proceedings · Published',
-    'How can we help a classifier learn about skin cancers that appear less often in the training data?',
-  ],
 ]
 const profiles = {
   LinkedIn: 'https://www.linkedin.com/in/abdulla-al-hasib/',
@@ -56,8 +39,6 @@ const contacts =
 $('.links').innerHTML = contacts
 const campus =
   'I completed my BSc in Computer Science and Engineering at American International University-Bangladesh. As a research assistant with Dr. Mohammad Nasir Uddin, I learned to sit with failed experiments and ask better questions. One highlight was TCCE 2025 at Universiti Teknikal Malaysia Melaka, Malaysia.'
-const outside =
-  'At AIUB, I was a photographer and organiser with the Photography Club. I still play football and badminton, cheer for Messi, Barça and Argentina, and get lost in science fiction and classics. I want to build a career and still have time to see the world.'
 const lab =
   'I co-founded Arché Intelligence Lab and serve as Head of Lab Management. I coordinate research, plan projects and bring people from different technical backgrounds together.'
 $('#profile').innerHTML = `
@@ -67,69 +48,41 @@ $('#profile').innerHTML = `
   <div class="links">${contacts}</div>
   <h3>Background</h3><p>${campus}</p><p>${lab}</p>
   <h3>Publications</h3>
-  ${papers.map(([name, title, status]) => `<p><strong>${name}</strong> — ${title}<br><small>${status}</small></p>`).join('')}
+  ${papers.map(({ name, venue, summary, doi }) => `<p><a href="https://doi.org/${doi}" target="_blank" rel="noopener"><strong>${name} ↗</strong></a><br><small>${venue}</small><br>${summary}</p>`).join('')}
   <h3>Open to opportunities</h3><p>${$('#next p').textContent} I’m also open to research internships, joint papers and institutional partnerships for Arché.</p>
   <a class="action" href="#intro">Explore my story →</a>`
 const dialog = $('dialog')
-function show(html) {
+function show(html, wide = false) {
+  dialog.classList.toggle('wide', wide)
   $('#content').innerHTML = html
   dialog.showModal()
   dialog.scrollTop = 0
 }
 $('#close').onclick = () => dialog.close()
+for (const button of document.querySelectorAll('[data-full]')) {
+  const { full, caption } = button.dataset
+  button.onclick = () =>
+    show(
+      `<img class="full" src="${full}" alt="${button.closest('figure').querySelector('img').alt}"><em>${caption}</em>`,
+      true,
+    )
+}
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
 }
-$('#papers').innerHTML = papers
-  .map(
-    ([name, , status], i) =>
-      `<button data-paper="${i}">${name}<span>${status.split(' · ')[0].replace(' proceedings', '')}</span>＋</button>`,
-  )
-  .join('')
-document.querySelectorAll('[data-paper]').forEach(
-  (btn) =>
-    (btn.onclick = () => {
-      const [name, title, status, question] = papers[btn.dataset.paper]
-      show(
-        `<small>${status}</small><h2>${name}</h2><strong>${title}</strong><p>${question}</p><a class="action" target="_blank" rel="noopener" href="${profiles['Google Scholar']}">My Google Scholar ↗</a>`,
-      )
-    }),
-)
-for (const key of ['campus', 'outside']) {
-  $(`[data-open="${key}"]`).onclick = (e) =>
-    show(
-      `<h2>${e.currentTarget.textContent.slice(0, -2)}</h2><p>${key === 'campus' ? campus : outside}</p>`,
-    )
-}
-
 function album(parent, photos) {
-  let index = 0
   const el = $(parent + ' .album')
-  el.innerHTML =
-    photos
-      .map(
-        ([id, caption]) =>
-          `<button class="print" aria-label="Enlarge ${caption}"><img src="/photos/${id}.webp" alt="${caption}">${caption}</button>`,
+  for (const [id, caption] of photos) {
+    const photo = document.createElement('button')
+    photo.className = 'print ' + id
+    photo.setAttribute('aria-label', 'Enlarge ' + caption)
+    photo.innerHTML = `<img src="/photos/${id}.webp" alt="${caption}"><span>${caption}</span>`
+    photo.onclick = () =>
+      show(
+        `<img class="full" src="/photos/${id}.webp" alt="${caption}"><em>${caption}</em>`,
       )
-      .join('') +
-    '<div><button aria-label="Previous photo">←</button><span></span><button aria-label="Next photo">→</button></div>'
-  function turn(direction) {
-    index = (index + direction + photos.length) % photos.length
-    el.querySelector('span').textContent = index + 1 + ' / ' + photos.length
-    el.querySelectorAll('.print').forEach((card, i) => {
-      const depth = (i - index + photos.length) % photos.length
-      card.style.setProperty('--d', depth)
-      card.style.zIndex = photos.length - depth
-      card.inert = depth !== 0
-      card.onclick = () =>
-        show(
-          `<img class="full" src="${card.firstChild.src}" alt="${photos[i][1]}"><em>${photos[i][1]}</em>`,
-        )
-    })
+    el.append(photo)
   }
-  el.querySelector('div button').onclick = () => turn(-1)
-  el.querySelector('div button:last-child').onclick = () => turn(1)
-  turn(0)
 }
 album('#university', [
   ['degree', 'Thesis day at AIUB'],
@@ -152,13 +105,33 @@ const numbering = (n) => String(n + 1).padStart(2, '0')
 const stage = $('#stage')
 const track = document.createElement('div')
 track.id = 'track'
-track.innerHTML = chapters.map(() => '<div></div>').join('')
+// Each leg has a direction of travel and a corresponding reveal edge.
+const paths = [
+  [-1, 0.35],
+  [1, -0.25],
+  [0, -1],
+  [-1, 0],
+  [1, -0.2],
+  [-1, -0.4],
+  [1, 0.5],
+  [-0.35, 1],
+  [-1, 0],
+]
+const stride = () => stage.offsetHeight * (reduced.matches ? 1 : 1.85)
+const smooth = (t) => t * t * (3 - 2 * t)
+function layout() {
+  track.style.height = (chapters.length - 1) * stride() + 'px'
+  if (!quick) scrollTo({ top: position * stride(), behavior: 'instant' })
+  render()
+}
 $('#story').append(track)
 const effects = atmosphere($('#air'), reduced)
-let renderModel
+$('#progress').innerHTML = '01<span><i></i></span>10'
+const meter = $('#progress i')
+const last = chapters.length - 1
 function render() {
   if (quick) return
-  position = Math.min(7, Math.max(0, scrollY / stage.offsetHeight))
+  position = Math.min(last, Math.max(0, scrollY / stride()))
   const current = Math.round(position)
   chapters.forEach((section, i) => {
     const distance = i - position
@@ -166,34 +139,41 @@ function render() {
     section.style.visibility = visible ? 'visible' : 'hidden'
     section.inert = i !== current
     if (!visible) return
-    const fade = Math.max(0, Math.min(1, (distance - 0.15) / 0.7))
-    section.style.opacity = reduced.matches ? Number(i === current) : 1 - fade
-    section.style.setProperty('--offset', reduced.matches ? 0 : distance)
+    const incoming = distance > 0
+    const [x, y] = paths[incoming ? i - 1 : i] ?? [0, 0]
+    const amount = reduced.matches ? 0 : Math.abs(distance)
+    const motion = smooth(amount)
+    const offset = incoming ? -motion : motion
+    section.style.opacity = reduced.matches ? Number(i === current) : 1
+    section.style.setProperty('--offset', offset)
+    section.style.setProperty('--pan-x', x * offset * 7 + 'vw')
+    section.style.setProperty('--pan-y', y * offset * 7 + 'svh')
+    const edge = (1 - motion) * 136 - 18
+    const angle = (Math.atan2(x, -y) * 180) / Math.PI
+    section.style.maskImage =
+      incoming && !reduced.matches
+        ? `linear-gradient(${angle}deg, black ${edge - 18}%, transparent ${edge + 18}%)`
+        : 'none'
   })
   active = current
   document.body.classList.toggle(
     'night',
     chapters[active].classList.contains('dark'),
   )
-  document.body.classList.toggle('painted', [0, 1, 4, 6].includes(active))
+  document.body.classList.toggle(
+    'painted',
+    ['intro', 'roots', 'lab', 'next'].includes(chapters[active].id),
+  )
   $('#advance span').textContent =
-    active === 7
+    active === last
       ? 'Back to start'
       : active === 0
         ? 'Scroll to explore'
         : names[active + 1]
-  $('#advance b').textContent = active === 7 ? '↑' : '↓'
-  $('#progress').innerHTML =
-    numbering(active) +
-    '<span><i style="width:' +
-    (active + 1) * 12.5 +
-    '%"></i></span>08'
+  $('#advance b').textContent = active === last ? '↑' : '↓'
+  $('#progress').firstChild.data = numbering(active)
+  meter.style.transform = 'scaleX(' + (position + 1) / chapters.length + ')'
   effects(position)
-  if (position > 1.5 && !renderModel) {
-    renderModel = import('./model.js').then((m) =>
-      m.init($('#model'), () => (quick ? 0 : position), reduced),
-    )
-  }
 }
 function go(i, instant = false) {
   dialog.close()
@@ -209,7 +189,7 @@ function go(i, instant = false) {
     music(false)
   }
   scrollTo({
-    top: quick ? 0 : i * stage.offsetHeight,
+    top: quick ? 0 : i * stride(),
     behavior: instant || reduced.matches ? 'instant' : 'smooth',
   })
   render()
@@ -245,14 +225,50 @@ $('#menu').onclick = $('#progress').onclick = () =>
         )
         .join(''),
   )
-$('#advance').onclick = () => go((active + 1) % 8)
+$('#advance').onclick = () => go((active + 1) % chapters.length)
 $('#sound').onclick = () => music($('#sound').ariaPressed !== 'true')
-addEventListener('scroll', render, { passive: true })
-addEventListener('resize', () => {
-  if (!quick && Math.abs(scrollY - stage.offsetHeight * active) > 1)
-    go(active, true)
-})
-reduced.onchange = render
+// When scrolling stops mid-transition, finish it in the direction of travel.
+// A small nudge falls back; anything past a quarter carries on to the next chapter.
+let settle,
+  lastY = scrollY,
+  heading = 0,
+  touching = false
+function settleChapter() {
+  if (quick || touching) return
+  const whole = Math.floor(position)
+  const part = position - whole
+  if (part < 0.01 || part > 0.99) return
+  const forward = heading > 0 ? part > 0.25 : part > 0.75
+  const target = Math.min(last, whole + Number(forward))
+  scrollTo({
+    top: target * stride(),
+    behavior: reduced.matches ? 'instant' : 'smooth',
+  })
+}
+addEventListener(
+  'scroll',
+  () => {
+    if (scrollY !== lastY) heading = Math.sign(scrollY - lastY)
+    lastY = scrollY
+    render()
+    clearTimeout(settle)
+    settle = setTimeout(settleChapter, 180)
+  },
+  { passive: true },
+)
+addEventListener('touchstart', () => (touching = true), { passive: true })
+addEventListener(
+  'touchend',
+  () => {
+    touching = false
+    clearTimeout(settle)
+    settle = setTimeout(settleChapter, 180)
+  },
+  { passive: true },
+)
+addEventListener('resize', layout)
+reduced.onchange = layout
+layout()
 route()
 
 addEventListener('scrollend', () => {
