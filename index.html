@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Md. Abdulla Al Hasib · Still exploring</title>
+    <meta
+      name="description"
+      content="From Cumilla to medical AI. Explore Md. Abdulla Al Hasib’s research, life and work at Arché Intelligence Lab."
+    />
+    <link rel="preload" href="/river.webp" as="image" />
+    <link rel="icon" href="/kite.svg" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#intro">Hasib<span>.</span></a>
+      <button
+        id="sound"
+        aria-pressed="false"
+        aria-label="Ambient music"
+        title="Ambient music"
+      >
+        <i></i><i></i><i></i><i></i><i></i>
+      </button>
+      <a href="#profile" id="toggle"
+        ><svg viewBox="0 0 24 24">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1" /></svg
+        ><span>Quick view</span></a
+      >
+      <button id="menu">
+        Chapters <svg viewBox="0 0 24 24"><path d="M2 9h20M2 15h20" /></svg>
+      </button>
+    </header>
+    <main id="story">
+      <div id="stage">
+        <section id="intro">
+          <div class="art"></div>
+          <div class="copy">
+            <small
+              ><svg viewBox="0 0 24 24">
+                <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.7" />
+              </svg>
+              Dhaka, Bangladesh</small
+            >
+            <h1>Md. Abdulla<br />Al Hasib<span>.</span></h1>
+            <div class="tag">
+              Dreamer. Researcher. Builder. <em>Still exploring.</em>
+            </div>
+          </div>
+        </section>
+        <section id="roots" class="dark">
+          <div class="art"></div>
+          <div class="copy">
+            <small>Cumilla, Bangladesh</small>
+            <h2>Before the lab,<br /><i>there was cricket.</i></h2>
+            <p>
+              Give us a bat, a ball and a free afternoon. For a few hours, I
+              could be Shakib Al Hasan.
+            </p>
+          </div>
+        </section>
+        <section id="university">
+          <div class="copy">
+            <small>American International University-Bangladesh</small>
+            <h2>I went to study<br /><i>computer science.</i></h2>
+            <p>
+              I left with a thesis in my hands and a question I couldn’t shake.
+              What can a computer see in a medical image?
+            </p>
+            <button class="action" data-open="campus">My time at AIUB ↗</button>
+          </div>
+          <div class="album"></div>
+        </section>
+        <section id="research" class="dark">
+          <div id="model"></div>
+          <div class="copy">
+            <small>Medical AI · Selected publications</small>
+            <h2>A closer <i>look.</i></h2>
+            <p>
+              Three papers, from the speckle in an ultrasound to the marks on
+              our skin.
+            </p>
+            <div id="papers"></div>
+          </div>
+        </section>
+        <section id="lab" class="dark">
+          <div class="art"></div>
+          <div class="copy">
+            <small>Co-Founder & Head of Lab Management</small>
+            <h2>Building <i>Arché.</i></h2>
+            <p>
+              I wanted a place where young researchers could ask a first
+              question, make mistakes and try again together. So we started
+              Arché Intelligence Lab.
+            </p>
+            <a
+              class="action"
+              href="https://archelab.org/"
+              target="_blank"
+              rel="noopener"
+              >Visit the lab ↗</a
+            >
+          </div>
+        </section>
+        <section id="life">
+          <div class="copy">
+            <small>Beyond research</small>
+            <h2>Life between<br /><i>deadlines.</i></h2>
+            <p>
+              A camera, a Barça match, a concert. Or a night in Kuala Lumpur
+              with friends, trying to fit two towers into one selfie.
+            </p>
+            <button class="action" data-open="outside">Off the clock ↗</button>
+          </div>
+          <div class="album"></div>
+        </section>
+        <section id="next">
+          <div class="art"></div>
+          <div class="copy">
+            <small>Looking ahead</small>
+            <h2>Still <i>becoming.</i></h2>
+            <p>
+              I’m looking for a fully funded master’s in AI or data science,
+              especially in Germany and across Europe. I want to build medical
+              AI that people can understand and trust.
+            </p>
+          </div>
+        </section>
+        <section id="contact">
+          <div class="art"></div>
+          <div class="copy">
+            <small>Dhaka, Bangladesh</small>
+            <h2>Let’s <i>talk.</i></h2>
+            <p>
+              Have a research question, an opportunity, or an idea for Arché?
+              I’d love to hear it.
+            </p>
+            <div class="links"></div>
+          </div>
+        </section>
+        <canvas id="air" aria-hidden="true"></canvas>
+        <footer>
+          <button id="advance"><b>↓</b><span>Scroll to explore</span></button
+          ><button id="progress" aria-label="Choose chapter"></button>
+        </footer>
+      </div>
+    </main>
+    <article id="profile" hidden></article>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <div id="content"></div>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

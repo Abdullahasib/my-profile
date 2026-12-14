@@ -1,0 +1,26 @@
+{
+  "name": "my-profile",
+  "version": "1.0.0",
+  "description": "Md. Abdulla Al Hasib’s illustrated research portfolio",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Abdullahasib/my-profile.git"
+  },
+  "author": "Md. Abdulla Al Hasib",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "vite": "^8.4.3"
+  }
+}
