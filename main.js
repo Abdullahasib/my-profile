@@ -10,6 +10,31 @@ import { papers, studies } from './research.js'
 const $ = (s) => document.querySelector(s)
 $('#studies').outerHTML = studies()
 const chapters = [...document.querySelectorAll('section')]
+// Split chapter headlines into words so each one can rise in on its own beat.
+for (const heading of document.querySelectorAll('section :is(h1, h2)')) {
+  let count = 0
+  const walk = (node) => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === Node.ELEMENT_NODE) walk(child)
+      if (child.nodeType !== Node.TEXT_NODE) continue
+      const pieces = document.createDocumentFragment()
+      for (const part of child.textContent.split(/(\s+)/)) {
+        if (!part.trim()) {
+          pieces.append(part)
+          continue
+        }
+        const word = document.createElement('span')
+        word.className = 'word'
+        word.style.setProperty('--w', count++)
+        word.append(document.createElement('span'))
+        word.firstChild.textContent = part
+        pieces.append(word)
+      }
+      child.replaceWith(pieces)
+    }
+  }
+  walk(heading)
+}
 const names = [
   'Introduction',
   'Growing up',
@@ -38,9 +63,9 @@ const contacts =
     .join('')
 $('.links').innerHTML = contacts
 const campus =
-  'I completed my BSc in Computer Science and Engineering at American International University-Bangladesh. As a research assistant with Dr. Mohammad Nasir Uddin, I learned to sit with failed experiments and ask better questions. One highlight was TCCE 2025 at Universiti Teknikal Malaysia Melaka, Malaysia.'
+  'I grew up in Cumilla and completed my BSc in Computer Science and Engineering at American International University-Bangladesh. As a research assistant to Dr. Mohammad Nasir Uddin, I learned research the slow way: reading papers, preparing datasets, running experiments that failed and improving them. I was also part of TCCE 2025 at Universiti Teknikal Malaysia Melaka.'
 const lab =
-  'I co-founded Arché Intelligence Lab and serve as Head of Lab Management. I coordinate research, plan projects and bring people from different technical backgrounds together.'
+  'I co-founded Arché Intelligence Lab and serve as Head of Lab Management. I coordinate research, plan projects and bring together people from different technical backgrounds, so young researchers have somewhere to ask questions and learn from mistakes.'
 $('#profile').innerHTML = `
   <img src="/photos/lake.webp" alt="Md. Abdulla Al Hasib">
   <small>Dhaka, Bangladesh</small><h1>Md. Abdulla Al Hasib</h1>

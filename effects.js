@@ -99,8 +99,13 @@ function kite(ctx, w, h, pos) {
   const wing = Math.sin(phase)
   const size = Math.min(w, h) * 0.11 * wing
   const x = w * (1.18 - u * 1.36)
+  // On narrow screens the copy fills the top half, so the kite flies lower.
+  const narrow = w / h < 1.2
   const y =
-    h * ((w / h < 1.2 ? 0.81 : 0.68) - 0.42 * wing + 0.06 * Math.sin(phase * 3))
+    h *
+    ((narrow ? 0.86 : 0.68) -
+      (narrow ? 0.2 : 0.42) * wing +
+      0.06 * Math.sin(phase * 3))
   ctx.save()
   ctx.translate(x, y)
   ctx.rotate(0.95 + 0.42 * Math.sin(phase * 2))
