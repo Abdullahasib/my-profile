@@ -339,8 +339,8 @@ stage.addEventListener('pointermove', (event) => {
     const x = (event.clientX - bounds.left) / bounds.width - 0.5
     const y = (event.clientY - bounds.top) / bounds.height - 0.5
     const section = chapters[active]
-    section.style.setProperty('--mouse-x', (-x * 14).toFixed(2) + 'px')
-    section.style.setProperty('--mouse-y', (-y * 12).toFixed(2) + 'px')
+    section.style.setProperty('--mouse-x', (-x * 28).toFixed(2) + 'px')
+    section.style.setProperty('--mouse-y', '0px')
   })
 })
 stage.addEventListener('pointerleave', () => {
