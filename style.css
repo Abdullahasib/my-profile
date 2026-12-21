@@ -159,7 +159,7 @@ section:not(:first-child) {
       calc(var(--pan-x) + var(--mouse-x, 0px)),
       calc(var(--pan-y) + var(--mouse-y, 0px))
     ) scale(calc(1 + var(--distance) * 0.22));
-  transition: transform 0.18s ease-out;
+  transition: transform 0.05s linear;
 }
 #intro .art {
   background-image: url(/river.webp);
@@ -173,7 +173,7 @@ section:not(:first-child) {
   transform: translateY(-50%);
   translate: calc(var(--pan-x) * 2 + var(--mouse-x, 0px) * 0.35)
     calc(var(--pan-y) * 2 + var(--mouse-y, 0px) * 0.35);
-  transition: translate 0.18s ease-out;
+  transition: translate 0.05s linear;
 }
 #intro .copy {
   top: 38%;
