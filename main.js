@@ -54,7 +54,7 @@ const profiles = {
   Arché: 'https://www.archelab.org/team/abdulla-al-hasib',
 }
 const contacts =
-  '<a class="email" href="mailto:abdullanabin745@gmail.com">mdabdulla.alhasib@gmail.com ↗</a>' +
+  '<a class="email" href="mailto:abdullanabin745@gmail.com">abdullanabin745@gmail.com ↗</a>' +
   Object.entries(profiles)
     .map(
       ([name, url]) =>
