@@ -131,6 +131,22 @@ let active = 0,
   position = 0
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const numbering = (n) => String(n + 1).padStart(2, '0')
+// Move the existing sound and theme controls into the dashboard sidebar.
+const dashboardControls = $('#dashboard-controls')
+dashboardControls.append($('#sound'), $('#theme-toggle'))
+const dashboardNav = [...document.querySelectorAll('.dashboard-nav a')]
+function updateDhakaClock() {
+  const now = new Date()
+  $('#dhaka-clock').textContent = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).format(now)
+  $('#dhaka-date').textContent = new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Dhaka', weekday: 'long', day: 'numeric', month: 'long',
+  }).format(now)
+}
+updateDhakaClock()
+setInterval(updateDhakaClock, 30000)
+
 const stage = $('#stage')
 const track = document.createElement('div')
 track.id = 'track'
@@ -189,6 +205,10 @@ function render() {
         : 'none'
   })
   active = current
+  document.body.classList.toggle('home-dashboard', active === 0)
+  dashboardNav.forEach((link) => {
+    link.classList.toggle('is-current', link.hash === '#' + chapters[active].id)
+  })
   document.body.classList.toggle(
     'night',
     chapters[active].classList.contains('dark'),
