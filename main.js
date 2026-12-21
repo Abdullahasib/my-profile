@@ -146,7 +146,8 @@ const paths = [
   [-0.35, 1],
   [-1, 0],
 ]
-const stride = () => stage.offsetHeight * (reduced.matches ? 1 : 1.85)
+// Shorter travel distance makes each chapter quicker to reach on desktop and mobile.
+const stride = () => stage.offsetHeight * (reduced.matches ? 1 : 1.25)
 const smooth = (t) => t * t * (3 - 2 * t)
 function layout() {
   track.style.height = (chapters.length - 1) * stride() + 'px'
