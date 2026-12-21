@@ -2005,3 +2005,18 @@ button, a {
 html {
   scroll-behavior: auto;
 }
+
+
+/* Mobile: user-controlled scrolling; no automatic chapter snap or scroll animation. */
+@media (max-aspect-ratio: 6/5), (hover: none) and (pointer: coarse) {
+  html, body {
+    scroll-behavior: auto !important;
+    overscroll-behavior-y: contain;
+  }
+  #story {
+    scroll-snap-type: none !important;
+  }
+  #stage {
+    touch-action: pan-y;
+  }
+}
