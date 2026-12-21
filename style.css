@@ -1532,3 +1532,43 @@ figure > :nth-child(4) {
     margin-top: .8em;
   }
 }
+
+/* Mobile readability: keep chapter text crisp on iOS Safari and small screens. */
+@media (max-aspect-ratio: 6/5) {
+  .copy > p,
+  .copy > :not(.crane),
+  .study figure > :not(.sticker) {
+    filter: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+  }
+
+  .copy {
+    -webkit-transform: none;
+    transform: none;
+  }
+
+  #roots .copy,
+  #lab .copy {
+    z-index: 2;
+    padding: clamp(16px, 4vw, 22px);
+    border-radius: 12px;
+    background: rgba(12, 25, 25, 0.86);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  #roots .copy p,
+  #lab .copy p {
+    color: #fff9ed;
+    text-shadow: none;
+    -webkit-filter: none;
+    filter: none;
+  }
+
+  #roots .copy h2,
+  #lab .copy h2 {
+    text-shadow: none;
+  }
+}
+
