@@ -2054,3 +2054,15 @@ html {
     max-width: 100%;
   }
 }
+
+
+/* Mobile swipe control: one intentional swipe moves one chapter only. */
+@media (hover: none) and (pointer: coarse) {
+  #stage {
+    touch-action: none !important;
+    overscroll-behavior: none;
+  }
+  html, body {
+    overscroll-behavior: none !important;
+  }
+}
