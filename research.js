@@ -7,10 +7,10 @@ export const papers = [
     title: 'Learning from <i>missing pieces.</i>',
     summary:
       'Melanoma and basal cell carcinoma can look alike. We gave a small classifier a side task while it trained: rebuild the parts of each image we had hidden. The side task is dropped at prediction time, so the model stays light.',
-    metric: [0, 92.62, 2],
+    metric: [0, 98.34, 2],
     sticker: 'puzzle',
     note: '60% of the patches, hidden on purpose',
-    result: 'accuracy on 2,302 held-out images from ISIC 2019',
+    result: 'accuracy on the held-out ISIC 2019 MEL vs BCC test set',
     alt: 'Skin image features split into a classification path and a masked reconstruction path used during training.',
   },
   {
