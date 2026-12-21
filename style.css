@@ -1878,3 +1878,79 @@ figure > :nth-child(4) {
     margin: 5px 0 0;
   }
 }
+
+
+/* Clarity and performance patch — remove text filtering and GPU-heavy glass effects. */
+.copy,
+.copy > *,
+.copy > p,
+#intro .copy,
+#intro .copy *,
+.hero-proof,
+.hero-actions {
+  filter: none !important;
+  -webkit-filter: none !important;
+  text-rendering: geometricPrecision;
+}
+.copy,
+#intro .copy {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.copy > p {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+#intro .copy {
+  background: linear-gradient(135deg, rgba(5,20,31,.94), rgba(7,27,40,.88)) !important;
+  box-shadow: 0 16px 44px rgba(2,12,20,.22);
+}
+#intro .art {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+section {
+  -webkit-mask-image: none;
+}
+#air {
+  contain: strict;
+}
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-aspect-ratio: 6/5) {
+  .copy,
+  #intro .copy {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+    translate: none !important;
+  }
+  #intro .copy {
+    background: linear-gradient(155deg, rgba(5,20,31,.97), rgba(7,27,40,.93)) !important;
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,.22);
+  }
+  section {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .art {
+    will-change: auto;
+  }
+  #intro .art {
+    transform: none !important;
+    transition: none !important;
+  }
+  #air {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
