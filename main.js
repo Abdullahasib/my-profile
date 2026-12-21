@@ -144,7 +144,7 @@ const paths = [
 ]
 const compactScreen = matchMedia('(max-aspect-ratio: 6/5)')
 // Shorter chapter distance means less scrolling on phones and desktops.
-const stride = () => stage.offsetHeight * (reduced.matches ? 1 : compactScreen.matches ? 0.88 : 0.96)
+const stride = () => stage.offsetHeight * (reduced.matches || compactScreen.matches ? 1 : 0.96)
 const smooth = (t) => t * t * (3 - 2 * t)
 function layout() {
   track.style.height = (chapters.length - 1) * stride() + 'px'
@@ -284,8 +284,10 @@ addEventListener(
         render()
       })
     }
-    clearTimeout(settle)
-    settle = setTimeout(settleChapter, compactScreen.matches ? 260 : 150)
+    if (!compactScreen.matches) {
+      clearTimeout(settle)
+      settle = setTimeout(settleChapter, 220)
+    }
   },
   { passive: true },
 )
@@ -294,8 +296,10 @@ addEventListener(
   'touchend',
   () => {
     touching = false
-    clearTimeout(settle)
-    settle = setTimeout(settleChapter, compactScreen.matches ? 260 : 150)
+    if (!compactScreen.matches) {
+      clearTimeout(settle)
+      settle = setTimeout(settleChapter, 220)
+    }
   },
   { passive: true },
 )
