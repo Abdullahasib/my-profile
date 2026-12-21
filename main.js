@@ -142,7 +142,9 @@ const paths = [
   [-0.35, 1],
   [-1, 0],
 ]
-const stride = () => stage.offsetHeight * (reduced.matches ? 1 : 1.85)
+const compactScreen = matchMedia('(max-aspect-ratio: 6/5)')
+// Shorter chapter distance means less scrolling on phones and desktops.
+const stride = () => stage.offsetHeight * (reduced.matches ? 1 : compactScreen.matches ? 1.04 : 1.12)
 const smooth = (t) => t * t * (3 - 2 * t)
 function layout() {
   track.style.height = (chapters.length - 1) * stride() + 'px'
@@ -277,7 +279,7 @@ addEventListener(
     lastY = scrollY
     render()
     clearTimeout(settle)
-    settle = setTimeout(settleChapter, 180)
+    settle = setTimeout(settleChapter, 105)
   },
   { passive: true },
 )
@@ -287,7 +289,7 @@ addEventListener(
   () => {
     touching = false
     clearTimeout(settle)
-    settle = setTimeout(settleChapter, 180)
+    settle = setTimeout(settleChapter, 105)
   },
   { passive: true },
 )
@@ -299,5 +301,43 @@ route()
 addEventListener('scrollend', () => {
   if (!quick && (active || location.hash)) {
     history.replaceState(null, '', '#' + chapters[active].id)
+  }
+})
+
+
+// Mouse, keyboard and touch-friendly chapter navigation.
+const canHover = matchMedia('(hover: hover) and (pointer: fine)')
+const intro = $('#intro')
+if (canHover.matches) {
+  intro.addEventListener('pointermove', (event) => {
+    const rect = intro.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - 0.5
+    const y = (event.clientY - rect.top) / rect.height - 0.5
+    intro.style.setProperty('--mouse-x', (x * 10).toFixed(2) + 'px')
+    intro.style.setProperty('--mouse-y', (y * 8).toFixed(2) + 'px')
+  }, { passive: true })
+  intro.addEventListener('pointerleave', () => {
+    intro.style.setProperty('--mouse-x', '0px')
+    intro.style.setProperty('--mouse-y', '0px')
+  }, { passive: true })
+}
+addEventListener('keydown', (event) => {
+  if (dialog.open) {
+    if (event.key === 'Escape') dialog.close()
+    return
+  }
+  if (event.altKey || event.ctrlKey || event.metaKey) return
+  const forward = ['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(event.key)
+  const backward = ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key)
+  if (event.key === 'Home') {
+    event.preventDefault()
+    go(0)
+  } else if (event.key === 'End') {
+    event.preventDefault()
+    go(last)
+  } else if (forward || backward) {
+    event.preventDefault()
+    if (quick) go(0)
+    else go(Math.max(0, Math.min(last, active + (forward ? 1 : -1))))
   }
 })
