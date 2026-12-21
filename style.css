@@ -1954,3 +1954,54 @@ button, a {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Mobile motion stability: avoid blur, nested transforms and costly compositing. */
+@media (max-aspect-ratio: 6/5), (hover: none) and (pointer: coarse) {
+  .copy > p,
+  .copy > :not(.crane),
+  .study figure > :not(.sticker) {
+    filter: none !important;
+    -webkit-filter: none !important;
+    translate: none !important;
+    opacity: 1 !important;
+  }
+  section,
+  .art,
+  .copy,
+  .study figure,
+  .print,
+  .diagram,
+  .sticker,
+  .crane {
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+  section {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .art {
+    transform: none !important;
+  }
+  .copy,
+  #intro .copy,
+  #roots .copy,
+  #next .copy,
+  .study .copy {
+    translate: none !important;
+  }
+  #advance b,
+  header button,
+  #toggle {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  #air {
+    display: none !important;
+  }
+}
+html {
+  scroll-behavior: auto;
+}
