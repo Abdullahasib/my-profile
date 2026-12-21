@@ -291,6 +291,37 @@ addEventListener(
   },
   { passive: true },
 )
+// Mobile: convert each deliberate vertical swipe into exactly one chapter move.
+let touchStartY = 0
+let touchStartX = 0
+let touchHandled = false
+if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
+  stage.style.touchAction = 'none'
+  stage.addEventListener('touchstart', (event) => {
+    if (event.touches.length !== 1) return
+    touchStartY = event.touches[0].clientY
+    touchStartX = event.touches[0].clientX
+    touchHandled = false
+    touching = true
+  }, { passive: true })
+  stage.addEventListener('touchmove', (event) => {
+    if (event.touches.length === 1 && Math.abs(event.touches[0].clientY - touchStartY) > 12) {
+      event.preventDefault()
+    }
+  }, { passive: false })
+  stage.addEventListener('touchend', (event) => {
+    if (touchHandled) return
+    const touch = event.changedTouches[0]
+    const dy = touch.clientY - touchStartY
+    const dx = touch.clientX - touchStartX
+    if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+      touchHandled = true
+      clearTimeout(settle)
+      go(Math.max(0, Math.min(last, active + (dy < 0 ? 1 : -1))))
+    }
+    touching = false
+  }, { passive: true })
+}
 addEventListener('touchstart', () => (touching = true), { passive: true })
 addEventListener(
   'touchend',
