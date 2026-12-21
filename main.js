@@ -341,3 +341,32 @@ addEventListener('keydown', (event) => {
     else go(Math.max(0, Math.min(last, active + (forward ? 1 : -1))))
   }
 })
+
+
+// Live Dhaka clock: uses the visitor's device clock, formatted in Bangladesh time.
+const dhakaTime = $('#dhaka-time')
+const dhakaDate = $('#dhaka-date')
+if (dhakaTime && dhakaDate) {
+  const dhakaTimeFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Dhaka',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  })
+  const dhakaDateFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Dhaka',
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  })
+  const updateDhakaClock = () => {
+    const now = new Date()
+    dhakaTime.textContent = dhakaTimeFormat.format(now)
+    dhakaTime.dateTime = now.toISOString()
+    dhakaDate.textContent = dhakaDateFormat.format(now) + ' · UTC+6'
+  }
+  updateDhakaClock()
+  setInterval(updateDhakaClock, 1000)
+}
