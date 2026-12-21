@@ -74,7 +74,7 @@ $('#profile').innerHTML = `
   <h3>Background</h3><p>${campus}</p><p>${lab}</p>
   <h3>Publications</h3>
   ${papers.map(({ name, venue, summary, doi }) => `<p><a href="https://doi.org/${doi}" target="_blank" rel="noopener"><strong>${name} ↗</strong></a><br><small>${venue}</small><br>${summary}</p>`).join('')}
-  <h3>Open to opportunities</h3><p>${$('#next p').textContent} I’m also open to research internships, joint papers and institutional partnerships for Arché.</p>
+  <h3>What I’m working towards</h3><p>${$('#next p').textContent} I’m interested in research collaborations, joint papers and projects that help Arché support emerging researchers.</p>
   <a class="action" href="#intro">Explore my story →</a>`
 const dialog = $('dialog')
 function show(html, wide = false) {
