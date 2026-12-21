@@ -326,3 +326,25 @@ addEventListener('keydown', (event) => {
   if (forward) go(Math.min(last, active + 1))
   if (backward) go(Math.max(0, active - 1))
 })
+
+
+// Subtle cursor parallax on desktop: artwork and copy respond independently.
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
+let pointerFrame = 0
+stage.addEventListener('pointermove', (event) => {
+  if (!finePointer.matches || reduced.matches || quick) return
+  cancelAnimationFrame(pointerFrame)
+  pointerFrame = requestAnimationFrame(() => {
+    const bounds = stage.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5
+    const section = chapters[active]
+    section.style.setProperty('--mouse-x', (-x * 14).toFixed(2) + 'px')
+    section.style.setProperty('--mouse-y', (-y * 12).toFixed(2) + 'px')
+  })
+})
+stage.addEventListener('pointerleave', () => {
+  cancelAnimationFrame(pointerFrame)
+  chapters[active]?.style.setProperty('--mouse-x', '0px')
+  chapters[active]?.style.setProperty('--mouse-y', '0px')
+})
