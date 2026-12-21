@@ -5,10 +5,6 @@ import '@fontsource/caveat/latin-600.css'
 import './style.css'
 import { atmosphere, music } from './effects.js'
 
-// Restore the visitor's preferred colour theme before the story is rendered.
-const savedTheme = localStorage.getItem('hasib-theme')
-if (savedTheme !== 'light') document.documentElement.classList.add('theme-dark')
-
 import { papers, studies } from './research.js'
 
 const $ = (s) => document.querySelector(s)
@@ -58,7 +54,7 @@ const profiles = {
   Arché: 'https://www.archelab.org/team/abdulla-al-hasib',
 }
 const contacts =
-  '<a class="email" href="mailto:abdullanabin745@gmail.com">abdullanabin745@gmail.com ↗</a>' +
+  '<a class="email" href="mailto:mdabdulla.alhasib@gmail.com">mdabdulla.alhasib@gmail.com ↗</a>' +
   Object.entries(profiles)
     .map(
       ([name, url]) =>
@@ -71,7 +67,7 @@ const campus =
 const lab =
   'I co-founded Arché Intelligence Lab and serve as Head of Lab Management. I coordinate research, plan projects and bring together people from different technical backgrounds, so young researchers have somewhere to ask questions and learn from mistakes.'
 $('#profile').innerHTML = `
-  <div class="profile-monogram" aria-hidden="true">AH</div>
+  <img src="/photos/lake.webp" alt="Md. Abdulla Al Hasib">
   <small>Dhaka, Bangladesh</small><h1>Md. Abdulla Al Hasib</h1>
   <p>AI researcher working on medical image analysis, computer vision and lightweight deep learning.</p>
   <div class="links">${contacts}</div>
@@ -131,22 +127,6 @@ let active = 0,
   position = 0
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const numbering = (n) => String(n + 1).padStart(2, '0')
-// Move the existing sound and theme controls into the dashboard sidebar.
-const dashboardControls = $('#dashboard-controls')
-dashboardControls.append($('#sound'), $('#theme-toggle'))
-const dashboardNav = [...document.querySelectorAll('.dashboard-nav a')]
-function updateDhakaClock() {
-  const now = new Date()
-  $('#dhaka-clock').textContent = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', hour12: false,
-  }).format(now)
-  $('#dhaka-date').textContent = new Intl.DateTimeFormat('en', {
-    timeZone: 'Asia/Dhaka', weekday: 'long', day: 'numeric', month: 'long',
-  }).format(now)
-}
-updateDhakaClock()
-setInterval(updateDhakaClock, 30000)
-
 const stage = $('#stage')
 const track = document.createElement('div')
 track.id = 'track'
@@ -162,8 +142,7 @@ const paths = [
   [-0.35, 1],
   [-1, 0],
 ]
-// Shorter travel distance makes each chapter quicker to reach on desktop and mobile.
-const stride = () => stage.offsetHeight * (reduced.matches ? 1 : 1.25)
+const stride = () => stage.offsetHeight * (reduced.matches ? 1 : 1.85)
 const smooth = (t) => t * t * (3 - 2 * t)
 function layout() {
   track.style.height = (chapters.length - 1) * stride() + 'px'
@@ -172,46 +151,36 @@ function layout() {
 }
 $('#story').append(track)
 const effects = atmosphere($('#air'), reduced)
-$('#progress').innerHTML = `${numbering(0)}<span><i></i></span>${numbering(chapters.length - 1)}`
+$('#progress').innerHTML = '01<span><i></i></span>10'
 const meter = $('#progress i')
 const last = chapters.length - 1
 function render() {
   if (quick) return
   position = Math.min(last, Math.max(0, scrollY / stride()))
   const current = Math.round(position)
-  const mobileLayout = matchMedia('(max-aspect-ratio: 6/5)').matches
   chapters.forEach((section, i) => {
     const distance = i - position
-    // On narrow screens, never stack two full-screen chapters. iOS Safari
-    // can capture the outgoing chapter's text above the incoming chapter.
-    const visible = mobileLayout ? i === current : Math.abs(distance) < 1
+    const visible = Math.abs(distance) < 1
     section.style.visibility = visible ? 'visible' : 'hidden'
     section.inert = i !== current
     if (!visible) return
     const incoming = distance > 0
     const [x, y] = paths[incoming ? i - 1 : i] ?? [0, 0]
-    const amount = reduced.matches || mobileLayout ? 0 : Math.abs(distance)
+    const amount = reduced.matches ? 0 : Math.abs(distance)
     const motion = smooth(amount)
-    const offset = mobileLayout ? 0 : incoming ? -motion : motion
-    section.style.opacity = 1
+    const offset = incoming ? -motion : motion
+    section.style.opacity = reduced.matches ? Number(i === current) : 1
     section.style.setProperty('--offset', offset)
-    section.style.setProperty('--pan-x', (mobileLayout ? 0 : x * offset * 7) + 'vw')
-    section.style.setProperty('--pan-y', (mobileLayout ? 0 : y * offset * 7) + 'svh')
+    section.style.setProperty('--pan-x', x * offset * 7 + 'vw')
+    section.style.setProperty('--pan-y', y * offset * 7 + 'svh')
     const edge = (1 - motion) * 136 - 18
     const angle = (Math.atan2(x, -y) * 180) / Math.PI
     section.style.maskImage =
-      !mobileLayout && incoming && !reduced.matches
+      incoming && !reduced.matches
         ? `linear-gradient(${angle}deg, black ${edge - 18}%, transparent ${edge + 18}%)`
         : 'none'
   })
   active = current
-  document.body.classList.toggle('home-dashboard', active === 0)
-  dashboardNav.forEach((link) => {
-    const selected = link.hash === '#' + chapters[active].id
-    link.classList.toggle('is-current', selected)
-    if (selected) link.setAttribute('aria-current', 'page')
-    else link.removeAttribute('aria-current')
-  })
   document.body.classList.toggle(
     'night',
     chapters[active].classList.contains('dark'),
@@ -224,7 +193,7 @@ function render() {
     active === last
       ? 'Back to start'
       : active === 0
-        ? 'Scroll or press ↓ to explore'
+        ? 'Scroll to explore'
         : names[active + 1]
   $('#advance b').textContent = active === last ? '↑' : '↓'
   $('#progress').firstChild.data = numbering(active)
@@ -234,7 +203,6 @@ function render() {
 function go(i, instant = false) {
   dialog.close()
   quick = i === -1
-  document.body.classList.toggle('home-dashboard', !quick && i === 0)
   document.documentElement.classList.toggle('quick', quick)
   $('#profile').hidden = !quick
   $('#story').hidden = quick
@@ -284,19 +252,6 @@ $('#menu').onclick = $('#progress').onclick = () =>
   )
 $('#advance').onclick = () => go((active + 1) % chapters.length)
 $('#sound').onclick = () => music($('#sound').ariaPressed !== 'true')
-
-// Accessible light/dark theme switch, with the choice remembered on this device.
-const themeButton = $('#theme-toggle')
-function setTheme(dark) {
-  document.documentElement.classList.toggle('theme-dark', dark)
-  themeButton.setAttribute('aria-pressed', String(dark))
-  themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme')
-  themeButton.title = dark ? 'Switch to light theme' : 'Switch to dark theme'
-  themeButton.querySelector('span').textContent = dark ? '☀' : '◐'
-  localStorage.setItem('hasib-theme', dark ? 'dark' : 'light')
-}
-setTheme(document.documentElement.classList.contains('theme-dark'))
-themeButton.onclick = () => setTheme(!document.documentElement.classList.contains('theme-dark'))
 // When scrolling stops mid-transition, finish it in the direction of travel.
 // A small nudge falls back; anything past a quarter carries on to the next chapter.
 let settle,
@@ -345,51 +300,4 @@ addEventListener('scrollend', () => {
   if (!quick && (active || location.hash)) {
     history.replaceState(null, '', '#' + chapters[active].id)
   }
-})
-
-
-// Keyboard chapter navigation: keep the portfolio usable without a mouse.
-addEventListener('keydown', (event) => {
-  if (quick || dialog.open || event.altKey || event.ctrlKey || event.metaKey) return
-  const target = event.target
-  if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]')) return
-
-  const keys = ['ArrowDown', 'PageDown', 'ArrowUp', 'PageUp', 'Home', 'End']
-  if (!keys.includes(event.key) && !(event.code === 'Space' && !target.closest('button, a'))) return
-
-  event.preventDefault()
-  if (event.key === 'Home') {
-    go(0)
-    return
-  }
-  if (event.key === 'End') {
-    go(last)
-    return
-  }
-  const forward = event.key === 'ArrowDown' || event.key === 'PageDown' || event.code === 'Space'
-  const backward = event.key === 'ArrowUp' || event.key === 'PageUp'
-  if (forward) go(Math.min(last, active + 1))
-  if (backward) go(Math.max(0, active - 1))
-})
-
-
-// Subtle cursor parallax on desktop: artwork and copy respond independently.
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
-let pointerFrame = 0
-stage.addEventListener('pointermove', (event) => {
-  if (!finePointer.matches || reduced.matches || quick) return
-  cancelAnimationFrame(pointerFrame)
-  pointerFrame = requestAnimationFrame(() => {
-    const bounds = stage.getBoundingClientRect()
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5
-    const section = chapters[active]
-    section.style.setProperty('--mouse-x', (-x * 28).toFixed(2) + 'px')
-    section.style.setProperty('--mouse-y', '0px')
-  })
-})
-stage.addEventListener('pointerleave', () => {
-  cancelAnimationFrame(pointerFrame)
-  chapters[active]?.style.setProperty('--mouse-x', '0px')
-  chapters[active]?.style.setProperty('--mouse-y', '0px')
 })
