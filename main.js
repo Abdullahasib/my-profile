@@ -5,6 +5,10 @@ import '@fontsource/caveat/latin-600.css'
 import './style.css'
 import { atmosphere, music } from './effects.js'
 
+// Restore the visitor's preferred colour theme before the story is rendered.
+const savedTheme = localStorage.getItem('hasib-theme')
+if (savedTheme === 'dark') document.documentElement.classList.add('theme-dark')
+
 import { papers, studies } from './research.js'
 
 const $ = (s) => document.querySelector(s)
@@ -255,6 +259,19 @@ $('#menu').onclick = $('#progress').onclick = () =>
   )
 $('#advance').onclick = () => go((active + 1) % chapters.length)
 $('#sound').onclick = () => music($('#sound').ariaPressed !== 'true')
+
+// Accessible light/dark theme switch, with the choice remembered on this device.
+const themeButton = $('#theme-toggle')
+function setTheme(dark) {
+  document.documentElement.classList.toggle('theme-dark', dark)
+  themeButton.setAttribute('aria-pressed', String(dark))
+  themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme')
+  themeButton.title = dark ? 'Switch to light theme' : 'Switch to dark theme'
+  themeButton.querySelector('span').textContent = dark ? '☀' : '◐'
+  localStorage.setItem('hasib-theme', dark ? 'dark' : 'light')
+}
+setTheme(document.documentElement.classList.contains('theme-dark'))
+themeButton.onclick = () => setTheme(!document.documentElement.classList.contains('theme-dark'))
 // When scrolling stops mid-transition, finish it in the direction of travel.
 // A small nudge falls back; anything past a quarter carries on to the next chapter.
 let settle,
