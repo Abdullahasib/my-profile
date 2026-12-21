@@ -1351,3 +1351,184 @@ figure > :nth-child(4) {
     margin-top: 2.2svh;
   }
 }
+
+
+/* Premium creative introduction: editorial typography, calm contrast and depth. */
+#intro {
+  background: #f2eee7;
+}
+#intro .art {
+  background-image:
+    linear-gradient(90deg, #f2eee7 0%, #f2eee7f5 33%, #f2eee7a8 58%, #102d4718 100%),
+    linear-gradient(0deg, #102d471c, transparent 55%),
+    url(/river.webp);
+  background-position: center, center, 58% center;
+  filter: saturate(.78);
+}
+#intro .copy {
+  top: 50%;
+  left: 7.5%;
+  width: min(58%, 850px);
+  padding: clamp(24px, 4vw, 62px);
+  border: 1px solid #ffffffa8;
+  border-radius: 4px;
+  background: #fffaf0c9;
+  box-shadow: 0 24px 80px #142b3a18;
+  backdrop-filter: blur(16px);
+}
+.intro-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #526475;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9b6b42;
+  box-shadow: 0 0 0 4px #9b6b421b;
+}
+.eyebrow-line {
+  width: 30px;
+  height: 1px;
+  background: #a9a49a;
+}
+#intro .location {
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+#intro h1 {
+  margin: .34em 0 .2em;
+  font-size: clamp(62px, 7.5vw, 132px);
+  line-height: .88;
+  letter-spacing: -.055em;
+}
+#intro h1 i {
+  color: #536c7d;
+  font-weight: 400;
+}
+#intro h1 > span:not(.word) {
+  color: #ad6847;
+}
+#intro .tag {
+  color: #31485a;
+  font-size: clamp(17px, 1.55vw, 25px);
+}
+#intro .tag em {
+  color: #ad6847;
+}
+#intro .lede {
+  max-width: 48ch;
+  margin-top: 1.5em;
+  color: #52606a;
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.65;
+}
+.intro-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  margin-top: 1.7em;
+}
+#intro .intro-actions .action {
+  margin: 0;
+  padding: 13px 18px;
+  gap: 18px;
+  border: 1px solid #19364c;
+  border-radius: 2px;
+  background: #19364c;
+  color: #fffaf0;
+  font-size: 13px;
+  transition: background .25s, transform .25s;
+}
+#intro .intro-actions .action:hover {
+  background: #ad6847;
+  border-color: #ad6847;
+  color: white;
+  transform: translateY(-2px);
+}
+.intro-note {
+  color: #687783;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+@media (max-aspect-ratio: 6/5) {
+  #intro .art {
+    top: 0;
+    background-image:
+      linear-gradient(180deg, #f2eee7 0%, #f2eee7f5 43%, #f2eee7a8 72%, #102d4726 100%),
+      url(/river.webp);
+    background-position: center, 76% bottom;
+    mask-image: none;
+  }
+  #intro .copy {
+    top: 13%;
+    left: 5%;
+    width: 90%;
+    padding: clamp(19px, 5vw, 30px);
+    background: #fffaf0d9;
+    border-radius: 3px;
+  }
+  #intro h1 {
+    font-size: min(15vw, 9.2svh);
+    margin: .3em 0 .22em;
+  }
+  #intro .tag {
+    font-size: clamp(15px, 3.7vw, 20px);
+  }
+  #intro .tag em {
+    display: inline-block;
+    margin: 0 0 0 .2em;
+  }
+  #intro .lede {
+    margin-top: 1em;
+    font-size: clamp(13px, 1.8svh, 17px);
+    line-height: 1.42;
+  }
+  .intro-eyebrow {
+    gap: 7px;
+    font-size: 8px;
+  }
+  #intro .location {
+    font-size: 8px;
+  }
+  .intro-actions {
+    margin-top: 1em;
+    gap: 10px 15px;
+  }
+  #intro .intro-actions .action {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+  .intro-note {
+    font-size: 9px;
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  #intro .copy {
+    top: 10%;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  #intro .copy {
+    top: 51%;
+    width: 60%;
+    padding: 18px 24px;
+  }
+  #intro h1 {
+    font-size: 14svh;
+  }
+  #intro .lede {
+    margin-top: .8em;
+    font-size: 12px;
+  }
+  .intro-actions {
+    margin-top: .8em;
+  }
+}
