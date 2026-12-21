@@ -193,7 +193,7 @@ function render() {
     active === last
       ? 'Back to start'
       : active === 0
-        ? 'Scroll to explore'
+        ? 'Scroll or press ↓ to explore'
         : names[active + 1]
   $('#advance b').textContent = active === last ? '↑' : '↓'
   $('#progress').firstChild.data = numbering(active)
@@ -300,4 +300,29 @@ addEventListener('scrollend', () => {
   if (!quick && (active || location.hash)) {
     history.replaceState(null, '', '#' + chapters[active].id)
   }
+})
+
+
+// Keyboard chapter navigation: keep the portfolio usable without a mouse.
+addEventListener('keydown', (event) => {
+  if (quick || dialog.open || event.altKey || event.ctrlKey || event.metaKey) return
+  const target = event.target
+  if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]')) return
+
+  const keys = ['ArrowDown', 'PageDown', 'ArrowUp', 'PageUp', 'Home', 'End']
+  if (!keys.includes(event.key) && !(event.code === 'Space' && !target.closest('button, a'))) return
+
+  event.preventDefault()
+  if (event.key === 'Home') {
+    go(0)
+    return
+  }
+  if (event.key === 'End') {
+    go(last)
+    return
+  }
+  const forward = event.key === 'ArrowDown' || event.key === 'PageDown' || event.code === 'Space'
+  const backward = event.key === 'ArrowUp' || event.key === 'PageUp'
+  if (forward) go(Math.min(last, active + 1))
+  if (backward) go(Math.max(0, active - 1))
 })
