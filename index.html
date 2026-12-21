@@ -8,11 +8,7 @@
       name="description"
       content="From Cumilla to medical AI. Explore Md. Abdulla Al Hasib’s research, life and work at Arché Intelligence Lab."
     />
-    <meta name="theme-color" content="#111310" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Md. Abdulla Al Hasib · AI Researcher" />
-    <meta property="og:description" content="Research in medical AI, computer vision and lightweight deep learning." />
-    <link rel="preload" href="/lab.webp" as="image" />
+    <link rel="preload" href="/river.webp" as="image" />
     <link rel="icon" href="/kite.svg" />
   </head>
   <body>
@@ -26,9 +22,6 @@
       >
         <i></i><i></i><i></i><i></i><i></i>
       </button>
-      <button id="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
-        <span aria-hidden="true">◐</span>
-      </button>
       <a href="#profile" id="toggle"
         ><svg viewBox="0 0 24 24">
           <path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1" /></svg
@@ -40,70 +33,24 @@
     </header>
     <main id="story">
       <div id="stage">
-        <section id="intro" class="dashboard-section">
-          <div class="profile-dashboard">
-            <aside class="dashboard-left">
-              <p class="side-label">attention</p>
-              <nav class="dashboard-nav" aria-label="Profile sections">
-                <a class="is-current" href="#intro"><span>Hello</span><i></i><small>01</small></a>
-                <a href="#next"><span>Now</span><i></i><small>02</small></a>
-                <a href="#research"><span>Research</span><i></i><small>03</small></a>
-                <a href="#lab"><span>Projects</span><i></i><small>04</small></a>
-                <a href="#life"><span>Writing &amp; life</span><i></i><small>05</small></a>
-                <a href="#contact"><span>Elsewhere</span><i></i><small>06</small></a>
-              </nav>
-              <p class="side-label controls-label">controls</p>
-              <div id="dashboard-controls"></div>
-            </aside>
-            <div class="dashboard-center">
-              <div class="dashboard-identity">
-                <div class="dashboard-avatar" aria-hidden="true">AH</div>
-                <div>
-                  <h1>Md. Abdulla Al Hasib</h1>
-                  <p><span>@abdulla-al-hasib</span> · AI researcher &amp; software developer, Dhaka</p>
-                </div>
-              </div>
-              <div class="dashboard-art" role="img" aria-label="A glimpse into my research and creative work">
-                <img src="/lab.webp" alt="">
-                <span class="art-caption">curiosity, research &amp; building</span>
-              </div>
-              <p class="dashboard-intro">
-                I’m an AI researcher exploring medical image analysis, computer vision and lightweight deep learning. I co-founded Arché Intelligence Lab, where I help coordinate research and create space for young researchers to learn and build together.
-              </p>
-              <div class="dashboard-facts" aria-label="Profile at a glance">
-                <div><strong>03</strong><span>Research papers</span></div>
-                <div><strong>01</strong><span>IEEE Access paper</span></div>
-                <div><strong>BSc</strong><span>Computer Science</span></div>
-              </div>
-              <a class="featured-paper" href="https://doi.org/10.1109/ACCESS.2026.3755093" target="_blank" rel="noopener">
-                <span class="featured-kicker">SELECTED PUBLICATION · IEEE ACCESS · 2026</span>
-                <strong>HybridMAE-Net</strong>
-                <span>Lightweight Skin Lesion Classification with MAE-Inspired Auxiliary Masked Reconstruction</span>
-                <b>Read publication ↗</b>
-              </a>
-              <div class="dashboard-interests">
-                <span>Medical AI</span><span>Computer Vision</span><span>Deep Learning</span><span>Research Leadership</span>
-              </div>
-              <a class="dashboard-story-link" href="#roots">A little more about my journey <span>↗</span></a>
+        <section id="intro">
+          <div class="art"></div>
+          <div class="copy">
+            <small
+              ><svg viewBox="0 0 24 24">
+                <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.7" />
+              </svg>
+              Dhaka, Bangladesh</small
+            >
+            <h1>Md. Abdulla<br />Al Hasib<span>.</span></h1>
+            <div class="tag">
+              Dreamer. Researcher. Builder. <em>Still exploring.</em>
             </div>
-            <aside class="dashboard-right">
-              <p class="side-label">find me</p>
-              <nav class="dashboard-social" aria-label="Social and academic profiles">
-                <a href="https://github.com/Abdullahasib" target="_blank" rel="noopener"><span class="social-mark">GH</span>GitHub <b>↗</b></a>
-                <a href="https://www.linkedin.com/in/abdulla-al-hasib/" target="_blank" rel="noopener"><span class="social-mark">in</span>LinkedIn <b>↗</b></a>
-                <a href="https://scholar.google.com/citations?user=gW_hAZEAAAAJ" target="_blank" rel="noopener"><span class="social-mark">✦</span>Google Scholar <b>↗</b></a>
-                <a href="https://orcid.org/0009-0002-6326-0419" target="_blank" rel="noopener"><span class="social-mark">iD</span>ORCID <b>↗</b></a>
-                <a href="https://www.researchgate.net/profile/Md-Abdulla-Hasib" target="_blank" rel="noopener"><span class="social-mark">R</span>ResearchGate <b>↗</b></a>
-                <a href="https://www.archelab.org/team/abdulla-al-hasib" target="_blank" rel="noopener"><span class="social-mark">A</span>Arché Lab <b>↗</b></a>
-                <a href="/cv.pdf" target="_blank" rel="noopener"><span class="social-mark">▤</span>CV <small>PDF</small></a>
-              </nav>
-              <div class="dashboard-clock">
-                <p class="side-label">now in Dhaka</p>
-                <time id="dhaka-clock">--:--</time>
-                <span>Bangladesh Standard Time · GMT+6</span>
-                <small id="dhaka-date"></small>
-              </div>
-            </aside>
+            <p class="lede">
+              A boy from Cumilla who traded a cricket bat for medical AI, and is
+              still working out the rest.
+            </p>
           </div>
         </section>
         <section id="roots" class="dark">
@@ -217,7 +164,7 @@
         </section>
         <canvas id="air" aria-hidden="true"></canvas>
         <footer>
-          <button id="advance"><b>↓</b><span>Scroll or press ↓ to explore</span></button
+          <button id="advance"><b>↓</b><span>Scroll to explore</span></button
           ><button id="progress" aria-label="Choose chapter"></button>
         </footer>
       </div>
