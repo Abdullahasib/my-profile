@@ -1,7 +1,7 @@
 // Windborne seeds, glints on the water and fireflies over the cricket field.
 export function atmosphere(canvas, reduced) {
   const ctx = canvas.getContext('2d')
-  const seeds = Array.from({ length: 52 }, () => [
+  const seeds = Array.from({ length: 90 }, () => [
     Math.random(),
     Math.random(),
     Math.random(),
