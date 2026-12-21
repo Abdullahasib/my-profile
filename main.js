@@ -158,25 +158,28 @@ function render() {
   if (quick) return
   position = Math.min(last, Math.max(0, scrollY / stride()))
   const current = Math.round(position)
+  const mobileLayout = matchMedia('(max-aspect-ratio: 6/5)').matches
   chapters.forEach((section, i) => {
     const distance = i - position
-    const visible = Math.abs(distance) < 1
+    // On narrow screens, never stack two full-screen chapters. iOS Safari
+    // can capture the outgoing chapter's text above the incoming chapter.
+    const visible = mobileLayout ? i === current : Math.abs(distance) < 1
     section.style.visibility = visible ? 'visible' : 'hidden'
     section.inert = i !== current
     if (!visible) return
     const incoming = distance > 0
     const [x, y] = paths[incoming ? i - 1 : i] ?? [0, 0]
-    const amount = reduced.matches ? 0 : Math.abs(distance)
+    const amount = reduced.matches || mobileLayout ? 0 : Math.abs(distance)
     const motion = smooth(amount)
-    const offset = incoming ? -motion : motion
-    section.style.opacity = reduced.matches ? Number(i === current) : 1
+    const offset = mobileLayout ? 0 : incoming ? -motion : motion
+    section.style.opacity = 1
     section.style.setProperty('--offset', offset)
-    section.style.setProperty('--pan-x', x * offset * 7 + 'vw')
-    section.style.setProperty('--pan-y', y * offset * 7 + 'svh')
+    section.style.setProperty('--pan-x', (mobileLayout ? 0 : x * offset * 7) + 'vw')
+    section.style.setProperty('--pan-y', (mobileLayout ? 0 : y * offset * 7) + 'svh')
     const edge = (1 - motion) * 136 - 18
     const angle = (Math.atan2(x, -y) * 180) / Math.PI
     section.style.maskImage =
-      incoming && !reduced.matches
+      !mobileLayout && incoming && !reduced.matches
         ? `linear-gradient(${angle}deg, black ${edge - 18}%, transparent ${edge + 18}%)`
         : 'none'
   })
