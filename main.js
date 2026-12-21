@@ -7,7 +7,7 @@ import { atmosphere, music } from './effects.js'
 
 // Restore the visitor's preferred colour theme before the story is rendered.
 const savedTheme = localStorage.getItem('hasib-theme')
-if (savedTheme === 'dark') document.documentElement.classList.add('theme-dark')
+if (savedTheme !== 'light') document.documentElement.classList.add('theme-dark')
 
 import { papers, studies } from './research.js'
 
@@ -71,7 +71,7 @@ const campus =
 const lab =
   'I co-founded Arché Intelligence Lab and serve as Head of Lab Management. I coordinate research, plan projects and bring together people from different technical backgrounds, so young researchers have somewhere to ask questions and learn from mistakes.'
 $('#profile').innerHTML = `
-  <img src="/photos/lake.webp" alt="Md. Abdulla Al Hasib">
+  <div class="profile-monogram" aria-hidden="true">AH</div>
   <small>Dhaka, Bangladesh</small><h1>Md. Abdulla Al Hasib</h1>
   <p>AI researcher working on medical image analysis, computer vision and lightweight deep learning.</p>
   <div class="links">${contacts}</div>
@@ -172,7 +172,7 @@ function layout() {
 }
 $('#story').append(track)
 const effects = atmosphere($('#air'), reduced)
-$('#progress').innerHTML = '01<span><i></i></span>10'
+$('#progress').innerHTML = `${numbering(0)}<span><i></i></span>${numbering(chapters.length - 1)}`
 const meter = $('#progress i')
 const last = chapters.length - 1
 function render() {
@@ -207,7 +207,10 @@ function render() {
   active = current
   document.body.classList.toggle('home-dashboard', active === 0)
   dashboardNav.forEach((link) => {
-    link.classList.toggle('is-current', link.hash === '#' + chapters[active].id)
+    const selected = link.hash === '#' + chapters[active].id
+    link.classList.toggle('is-current', selected)
+    if (selected) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
   })
   document.body.classList.toggle(
     'night',
