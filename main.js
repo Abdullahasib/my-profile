@@ -231,6 +231,7 @@ function render() {
 function go(i, instant = false) {
   dialog.close()
   quick = i === -1
+  document.body.classList.toggle('home-dashboard', !quick && i === 0)
   document.documentElement.classList.toggle('quick', quick)
   $('#profile').hidden = !quick
   $('#story').hidden = quick
