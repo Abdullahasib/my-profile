@@ -1620,3 +1620,80 @@ html.theme-dark #menu { color: #17232d; background: #f3eee4; }
   html.theme-dark #roots, html.theme-dark #lab { background-color: #101820; }
   html.theme-dark #contact .art { background: linear-gradient(#17232d 41%, #17232d00 65%), url(/photos/lake.webp) center bottom / auto 74% no-repeat; }
 }
+
+
+/* Refined AI-research hero: warm editorial canvas with a quiet neural-network texture. */
+#intro .art {
+  background-color: #f2eee7;
+  background-image:
+    radial-gradient(circle at 78% 28%, #b9cbd2a8 0, transparent 25%),
+    radial-gradient(circle at 88% 76%, #c58b6a55 0, transparent 24%),
+    radial-gradient(circle at 68% 62%, #d9e0d955 0, transparent 27%),
+    radial-gradient(circle, #526b7b52 1px, transparent 1.8px),
+    repeating-linear-gradient(135deg, transparent 0 38px, #526b7b0c 39px 40px),
+    repeating-linear-gradient(45deg, transparent 0 58px, #526b7b0a 59px 60px);
+  background-size: auto, auto, auto, 34px 34px, auto, auto;
+  background-position: center, center, center, 65% 45%, center, center;
+  filter: none;
+}
+#intro .art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 30%, #f2eee700 0 2px, #607b8a55 2.5px 3.5px, transparent 4px),
+    radial-gradient(circle at 84% 52%, #f2eee700 0 2px, #607b8a55 2.5px 3.5px, transparent 4px),
+    radial-gradient(circle at 69% 73%, #f2eee700 0 2px, #607b8a55 2.5px 3.5px, transparent 4px),
+    linear-gradient(115deg, transparent 70%, #607b8a20 70.1%, transparent 70.3%),
+    linear-gradient(25deg, transparent 74%, #607b8a1c 74.1%, transparent 74.3%);
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 6/5) {
+  #intro .art {
+    background-color: #f2eee7;
+    background-image:
+      radial-gradient(circle at 78% 72%, #b9cbd2a8 0, transparent 32%),
+      radial-gradient(circle at 20% 92%, #c58b6a44 0, transparent 28%),
+      radial-gradient(circle, #526b7b42 1px, transparent 1.8px),
+      repeating-linear-gradient(135deg, transparent 0 38px, #526b7b0c 39px 40px);
+    background-size: auto, auto, 30px 30px, auto;
+    background-position: center, center, 70% 65%, center;
+  }
+  #intro .art::after {
+    background:
+      radial-gradient(circle at 76% 64%, #607b8a66 0 3px, transparent 4px),
+      radial-gradient(circle at 88% 82%, #607b8a66 0 3px, transparent 4px),
+      linear-gradient(135deg, transparent 77%, #607b8a24 77.2%, transparent 77.5%);
+  }
+}
+html.theme-dark #intro .art {
+  background-color: #17232d;
+  background-image:
+    radial-gradient(circle at 78% 28%, #46687988 0, transparent 27%),
+    radial-gradient(circle at 88% 76%, #ad684755 0, transparent 25%),
+    radial-gradient(circle, #d7e4e852 1px, transparent 1.8px),
+    repeating-linear-gradient(135deg, transparent 0 38px, #d7e4e812 39px 40px),
+    repeating-linear-gradient(45deg, transparent 0 58px, #d7e4e80e 59px 60px);
+  background-size: auto, auto, 34px 34px, auto, auto;
+  background-position: center, center, 65% 45%, center, center;
+}
+html.theme-dark #intro .art::after {
+  background:
+    radial-gradient(circle at 72% 30%, #17232d00 0 2px, #d7e4e866 2.5px 3.5px, transparent 4px),
+    radial-gradient(circle at 84% 52%, #17232d00 0 2px, #d7e4e866 2.5px 3.5px, transparent 4px),
+    radial-gradient(circle at 69% 73%, #17232d00 0 2px, #d7e4e866 2.5px 3.5px, transparent 4px),
+    linear-gradient(115deg, transparent 70%, #d7e4e820 70.1%, transparent 70.3%),
+    linear-gradient(25deg, transparent 74%, #d7e4e81c 74.1%, transparent 74.3%);
+}
+@media (max-aspect-ratio: 6/5) {
+  html.theme-dark #intro .art {
+    background-color: #17232d;
+    background-image:
+      radial-gradient(circle at 78% 72%, #46687988 0, transparent 32%),
+      radial-gradient(circle at 20% 92%, #ad684744 0, transparent 28%),
+      radial-gradient(circle, #d7e4e852 1px, transparent 1.8px),
+      repeating-linear-gradient(135deg, transparent 0 38px, #d7e4e812 39px 40px);
+    background-size: auto, auto, 30px 30px, auto;
+    background-position: center, center, 70% 65%, center;
+  }
+}
