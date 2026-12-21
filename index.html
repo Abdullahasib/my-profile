@@ -36,28 +36,56 @@
     </header>
     <main id="story">
       <div id="stage">
-        <section id="intro">
-          <div class="art"></div>
-          <div class="copy">
-            <div class="intro-eyebrow">
-              <span class="status-dot"></span>
-              <span>AI RESEARCHER &amp; ENGINEER</span>
-              <span class="eyebrow-line"></span>
-              <span class="location">DHAKA, BANGLADESH</span>
+        <section id="intro" class="dashboard-section">
+          <div class="profile-dashboard">
+            <aside class="dashboard-left">
+              <p class="side-label">attention</p>
+              <nav class="dashboard-nav" aria-label="Profile sections">
+                <a class="is-current" href="#intro"><span>Hello</span><i></i><small>01</small></a>
+                <a href="#next"><span>Now</span><i></i><small>02</small></a>
+                <a href="#busegnet"><span>Research</span><i></i><small>03</small></a>
+                <a href="#lab"><span>Projects</span><i></i><small>04</small></a>
+                <a href="#life"><span>Writing &amp; life</span><i></i><small>05</small></a>
+                <a href="#contact"><span>Elsewhere</span><i></i><small>06</small></a>
+              </nav>
+              <p class="side-label controls-label">controls</p>
+              <div id="dashboard-controls"></div>
+            </aside>
+            <div class="dashboard-center">
+              <div class="dashboard-identity">
+                <img src="/photos/lake.webp" alt="Md. Abdulla Al Hasib">
+                <div>
+                  <h1>Md. Abdulla Al Hasib</h1>
+                  <p><span>@abdulla-al-hasib</span> · AI researcher &amp; software developer, Dhaka</p>
+                </div>
+              </div>
+              <div class="dashboard-art" role="img" aria-label="A glimpse into my research and creative work">
+                <img src="/lab.webp" alt="">
+                <span class="art-caption">curiosity, research &amp; building</span>
+              </div>
+              <p class="dashboard-intro">
+                I’m an AI researcher exploring medical image analysis, computer vision and lightweight deep learning. I co-founded Arché Intelligence Lab, where I help coordinate research and create space for young researchers to learn and build together.
+              </p>
+              <a class="dashboard-story-link" href="#roots">A little more about my journey <span>↗</span></a>
             </div>
-            <h1>Md. Abdulla<br /><i>Al Hasib</i><span>.</span></h1>
-            <div class="tag">
-              Researcher. Dreamer. <em>Always exploring.</em>
-            </div>
-            <p class="lede">
-              Exploring the intersection of artificial intelligence, medical
-              imaging and human-centred technology. Building ideas into research
-              that can make a difference.
-            </p>
-            <div class="intro-actions">
-              <a class="action" href="#profile">Discover my profile <span>↗</span></a>
-              <span class="intro-note">A journey from Cumilla to AI research</span>
-            </div>
+            <aside class="dashboard-right">
+              <p class="side-label">find me</p>
+              <nav class="dashboard-social" aria-label="Social and academic profiles">
+                <a href="https://github.com/Abdullahasib" target="_blank" rel="noopener"><span class="social-mark">GH</span>GitHub <b>↗</b></a>
+                <a href="https://www.linkedin.com/in/abdulla-al-hasib/" target="_blank" rel="noopener"><span class="social-mark">in</span>LinkedIn <b>↗</b></a>
+                <a href="https://scholar.google.com/citations?user=gW_hAZEAAAAJ" target="_blank" rel="noopener"><span class="social-mark">✦</span>Google Scholar <b>↗</b></a>
+                <a href="https://orcid.org/0009-0002-6326-0419" target="_blank" rel="noopener"><span class="social-mark">iD</span>ORCID <b>↗</b></a>
+                <a href="https://www.researchgate.net/profile/Md-Abdulla-Hasib" target="_blank" rel="noopener"><span class="social-mark">R</span>ResearchGate <b>↗</b></a>
+                <a href="https://www.archelab.org/team/abdulla-al-hasib" target="_blank" rel="noopener"><span class="social-mark">A</span>Arché Lab <b>↗</b></a>
+                <a href="/cv.pdf" target="_blank" rel="noopener"><span class="social-mark">▤</span>CV <small>PDF</small></a>
+              </nav>
+              <div class="dashboard-clock">
+                <p class="side-label">now in Dhaka</p>
+                <time id="dhaka-clock">--:--</time>
+                <span>Bangladesh Standard Time · GMT+6</span>
+                <small id="dhaka-date"></small>
+              </div>
+            </aside>
           </div>
         </section>
         <section id="roots" class="dark">
