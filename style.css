@@ -1911,3 +1911,100 @@ body.home-dashboard header { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .dashboard-nav a, .dashboard-social a { transition: none; }
 }
+
+
+/* Refine the dashboard with research proof points and a clear academic focal point. */
+body.home-dashboard footer { display: none; }
+.profile-dashboard {
+  overflow: visible;
+  padding-top: clamp(70px, 10vh, 112px);
+  padding-bottom: 38px;
+}
+.dashboard-art {
+  height: clamp(190px, 27vh, 290px);
+  margin: 22px 0 18px;
+}
+.dashboard-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 16px;
+  padding: 14px 0;
+  border-top: 1px solid #343a34;
+  border-bottom: 1px solid #343a34;
+}
+.dashboard-facts div { display: grid; gap: 4px; }
+.dashboard-facts strong {
+  color: #e9e7df;
+  font: 400 25px/1 'Instrument Serif', Georgia, serif;
+}
+.dashboard-facts span {
+  color: #8f948b;
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: .035em;
+}
+.featured-paper {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid #48554c;
+  background: linear-gradient(110deg, #202a24, #171d19);
+  color: #d9d8cf;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.featured-paper:hover { border-color: #a5d2c7; transform: translateY(-2px); }
+.featured-kicker {
+  color: #a5d2c7;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+.featured-paper strong {
+  color: #f2eee7;
+  font: 400 24px/1.05 'Instrument Serif', Georgia, serif;
+}
+.featured-paper > span:not(.featured-kicker) {
+  color: #a6aaa1;
+  font: 13px/1.4 'Instrument Serif', Georgia, serif;
+}
+.featured-paper b {
+  justify-self: start;
+  margin-top: 3px;
+  color: #a5d2c7;
+  font-size: 10px;
+  font-weight: 500;
+}
+.dashboard-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+.dashboard-interests span {
+  border: 1px solid #414a42;
+  border-radius: 30px;
+  padding: 5px 9px;
+  color: #a5aaa0;
+  font-size: 9px;
+  letter-spacing: .03em;
+}
+.dashboard-story-link { margin-top: 14px; }
+@media (max-width: 900px) {
+  .profile-dashboard { overflow: visible; padding-top: 7vh; }
+  .dashboard-art { height: 24vh; }
+}
+@media (max-width: 600px) {
+  body.home-dashboard footer { display: flex; }
+  .profile-dashboard {
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    padding: 28px 6vw 95px;
+  }
+  .dashboard-art { height: 23vh; min-height: 155px; margin: 10px 0 12px; }
+  .dashboard-facts { margin: 16px 0 13px; gap: 8px; }
+  .dashboard-facts strong { font-size: 22px; }
+  .dashboard-facts span { font-size: 9px; }
+  .featured-paper { padding: 13px; }
+  .featured-paper strong { font-size: 22px; }
+  .dashboard-interests { gap: 6px; }
+}
