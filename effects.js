@@ -1,15 +1,19 @@
 // Windborne seeds, glints on the water and fireflies over the cricket field.
 export function atmosphere(canvas, reduced) {
   const ctx = canvas.getContext('2d')
-  const seeds = Array.from({ length: 90 }, () => [
+  const seedCount = matchMedia('(max-aspect-ratio: 6/5)').matches ? 18 : 42
+  const seeds = Array.from({ length: seedCount }, () => [
     Math.random(),
     Math.random(),
     Math.random(),
   ])
   let pos = -1,
-    frame
+    frame,
+    lastPaint = 0
   function paint(time) {
     frame = 0
+    if (time - lastPaint < 32) { frame = requestAnimationFrame(paint); return }
+    lastPaint = time
     const chapter = Math.round(pos)
     const ambient = [0, 1, 6].includes(chapter)
     if (pos < 0 || reduced.matches) {
