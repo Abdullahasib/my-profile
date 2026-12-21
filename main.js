@@ -257,6 +257,7 @@ $('#sound').onclick = () => music($('#sound').ariaPressed !== 'true')
 // When scrolling stops mid-transition, finish it in the direction of travel.
 // A small nudge falls back; anything past a quarter carries on to the next chapter.
 let settle,
+  renderFrame = 0,
   lastY = scrollY,
   heading = 0,
   touching = false
@@ -277,9 +278,14 @@ addEventListener(
   () => {
     if (scrollY !== lastY) heading = Math.sign(scrollY - lastY)
     lastY = scrollY
-    render()
+    if (!renderFrame) {
+      renderFrame = requestAnimationFrame(() => {
+        renderFrame = 0
+        render()
+      })
+    }
     clearTimeout(settle)
-    settle = setTimeout(settleChapter, 105)
+    settle = setTimeout(settleChapter, compactScreen.matches ? 260 : 150)
   },
   { passive: true },
 )
@@ -289,7 +295,7 @@ addEventListener(
   () => {
     touching = false
     clearTimeout(settle)
-    settle = setTimeout(settleChapter, 105)
+    settle = setTimeout(settleChapter, compactScreen.matches ? 260 : 150)
   },
   { passive: true },
 )
