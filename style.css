@@ -1697,3 +1697,66 @@ html.theme-dark #intro .art::after {
     background-position: center, center, 70% 65%, center;
   }
 }
+
+
+/* Cinematic nature hero: river landscape, warm morning light and soft atmosphere. */
+#intro .art {
+  background-color: #dce7e5;
+  background-image:
+    linear-gradient(90deg, #f2eee7 0%, #f2eee7ed 27%, #f2eee7a8 48%, #f2eee72b 72%, #102d4710 100%),
+    linear-gradient(180deg, #f8e7c62b 0%, transparent 48%, #18384a30 100%),
+    url(/river.webp);
+  background-position: center, center, 58% center;
+  background-size: cover;
+  filter: saturate(.9) contrast(1.02);
+}
+#intro .art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 78% 18%, #ffe3ad55 0, transparent 30%),
+    linear-gradient(0deg, #102d471c, transparent 38%);
+}
+@media (max-aspect-ratio: 6/5) {
+  #intro .art {
+    background-image:
+      linear-gradient(180deg, #f2eee7 0%, #f2eee7f0 37%, #f2eee7a0 62%, #102d4720 100%),
+      linear-gradient(0deg, #18384a30, transparent 45%),
+      url(/river.webp);
+    background-position: center, center, 68% bottom;
+    background-size: cover;
+  }
+  #intro .art::after {
+    background:
+      radial-gradient(ellipse at 78% 55%, #ffe3ad55 0, transparent 32%),
+      linear-gradient(0deg, #102d4718, transparent 42%);
+  }
+}
+html.theme-dark #intro .art {
+  background-image:
+    linear-gradient(90deg, #17232d 0%, #17232de8 27%, #17232d9c 48%, #17232d30 72%, #102d471c 100%),
+    linear-gradient(180deg, #1b293a35 0%, transparent 48%, #07131d55 100%),
+    url(/river.webp);
+  filter: saturate(.78) brightness(.78) contrast(1.04);
+}
+html.theme-dark #intro .art::after {
+  background:
+    radial-gradient(ellipse at 78% 18%, #e7b97835 0, transparent 30%),
+    linear-gradient(0deg, #07131d35, transparent 38%);
+}
+@media (max-aspect-ratio: 6/5) {
+  html.theme-dark #intro .art {
+    background-image:
+      linear-gradient(180deg, #17232d 0%, #17232de8 37%, #17232d9c 62%, #102d4730 100%),
+      linear-gradient(0deg, #07131d55, transparent 45%),
+      url(/river.webp);
+    background-position: center, center, 68% bottom;
+  }
+  html.theme-dark #intro .art::after {
+    background:
+      radial-gradient(ellipse at 78% 55%, #e7b97835 0, transparent 32%),
+      linear-gradient(0deg, #07131d35, transparent 42%);
+  }
+}
