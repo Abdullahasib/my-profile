@@ -2066,3 +2066,10 @@ html {
     overscroll-behavior: none !important;
   }
 }
+
+
+/* Keep the hero artwork stationary; pointer movement must not shift the page. */
+#intro .art {
+  transform: translate(var(--pan-x), var(--pan-y)) scale(calc(1.025 + var(--distance) * 0.12)) !important;
+  transition: none !important;
+}
