@@ -2073,3 +2073,26 @@ html {
   transform: translate(var(--pan-x), var(--pan-y)) scale(calc(1.025 + var(--distance) * 0.12)) !important;
   transition: none !important;
 }
+
+
+/* Refined motion: smooth, restrained transitions without pointer-driven drift. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #intro .art {
+    transition: transform 700ms cubic-bezier(.22,.61,.36,1);
+  }
+  header button,
+  #toggle,
+  #advance b,
+  .action,
+  .links a {
+    transition: color 220ms ease, background-color 220ms ease,
+      border-color 220ms ease, transform 220ms ease;
+  }
+}
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  #advance b,
+  header button,
+  #toggle {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+}
