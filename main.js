@@ -202,6 +202,41 @@ function render() {
   meter.style.transform = 'scaleX(' + (position + 1) / chapters.length + ')'
   effects(position)
 }
+let moveFrame = 0
+function moveTo(target, instant = false) {
+  cancelAnimationFrame(moveFrame)
+  moveFrame = 0
+  if (instant) {
+    scrollTo({ top: target, behavior: 'instant' })
+    return
+  }
+  const start = scrollY
+  const distance = target - start
+  if (Math.abs(distance) < 2) return
+  const duration = matchMedia('(hover: none) and (pointer: coarse)').matches ? 560 : 720
+  const began = performance.now()
+  const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+  const step = (now) => {
+    const progress = Math.min(1, (now - began) / duration)
+    scrollTo(0, start + distance * ease(progress))
+    if (progress < 1) moveFrame = requestAnimationFrame(step)
+    else moveFrame = 0
+  }
+  moveFrame = requestAnimationFrame(step)
+}
+addEventListener('wheel', () => {
+  if (moveFrame) {
+    cancelAnimationFrame(moveFrame)
+    moveFrame = 0
+  }
+}, { passive: true })
+addEventListener('touchstart', () => {
+  if (moveFrame) {
+    cancelAnimationFrame(moveFrame)
+    moveFrame = 0
+  }
+}, { passive: true })
+
 function go(i, instant = false) {
   dialog.close()
   quick = i === -1
@@ -215,10 +250,7 @@ function go(i, instant = false) {
     effects(-1)
     music(false)
   }
-  scrollTo({
-    top: quick ? 0 : i * stride(),
-    behavior: instant || reduced.matches ? 'instant' : 'smooth',
-  })
+  moveTo(quick ? 0 : i * stride(), instant || reduced.matches)
   render()
 }
 function route() {
@@ -268,10 +300,7 @@ function settleChapter() {
   if (part < 0.01 || part > 0.99) return
   const forward = heading > 0 ? part > 0.25 : part > 0.75
   const target = Math.min(last, whole + Number(forward))
-  scrollTo({
-    top: target * stride(),
-    behavior: reduced.matches ? 'instant' : 'smooth',
-  })
+  moveTo(target * stride(), reduced.matches)
 }
 addEventListener(
   'scroll',
