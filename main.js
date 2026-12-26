@@ -346,22 +346,10 @@ addEventListener('scrollend', () => {
 })
 
 
-// Mouse, keyboard and touch-friendly chapter navigation.
-const canHover = matchMedia('(hover: hover) and (pointer: fine)')
+// Mouse parallax intentionally disabled: keep the opening scene stable.
 const intro = $('#intro')
-if (canHover.matches) {
-  intro.addEventListener('pointermove', (event) => {
-    const rect = intro.getBoundingClientRect()
-    const x = (event.clientX - rect.left) / rect.width - 0.5
-    const y = (event.clientY - rect.top) / rect.height - 0.5
-    intro.style.setProperty('--mouse-x', (x * 10).toFixed(2) + 'px')
-    intro.style.setProperty('--mouse-y', (y * 8).toFixed(2) + 'px')
-  }, { passive: true })
-  intro.addEventListener('pointerleave', () => {
-    intro.style.setProperty('--mouse-x', '0px')
-    intro.style.setProperty('--mouse-y', '0px')
-  }, { passive: true })
-}
+intro.style.setProperty('--mouse-x', '0px')
+intro.style.setProperty('--mouse-y', '0px')
 addEventListener('keydown', (event) => {
   if (dialog.open) {
     if (event.key === 'Escape') dialog.close()
